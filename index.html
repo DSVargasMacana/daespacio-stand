@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DaEspacio — Gestión Flexible y Experiencia de Cliente</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF9F6;
+      color: #18181B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gold-accent { color: #C5A059; }
+    .bg-gold { background-color: #C5A059; }
+    .border-gold { border-color: #C5A059; }
+    .card-clean {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. PANTALLA DE LOGIN (ACCESO STAND) ==================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-[#FAF9F6]">
+    <div class="card-clean w-full max-w-md p-6 sm:p-8">
+      <!-- Monograma DE -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <svg class="w-16 h-16 mb-3" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 22H56C73.6731 22 88 36.3269 88 54V66C88 83.6731 73.6731 98 56 98H32V22Z" stroke="#18181B" stroke-width="5.5"/>
+          <path d="M88 26H64C48.536 26 36 38.536 36 54V66C36 81.464 48.536 94 64 94H88" stroke="#C5A059" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M36 60H76" stroke="#C5A059" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+        <h1 class="text-2xl font-bold tracking-tight text-zinc-900">DaEspacio</h1>
+        <p class="text-xs text-zinc-500 mt-1">Acceso al Prototipo Interactivo · Stand Uniempresarial</p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1.5">Usuario</label>
+          <input id="login-user" type="text" placeholder="Ingresa el usuario" required
+            class="w-full px-4 py-3 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900 transition" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1.5">Contraseña</label>
+          <input id="login-pass" type="password" placeholder="••••••" required
+            class="w-full px-4 py-3 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900 transition" />
+        </div>
+
+        <div id="login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl p-3">
+          Usuario o contraseña incorrectos. Verifica los datos de acceso.
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 rounded-xl bg-zinc-900 text-white font-semibold text-sm hover:bg-zinc-800 active:scale-[0.99] transition">
+          Ingresar a la Plataforma
+        </button>
+      </form>
+
+      <!-- Ayuda visual discreta para demostración en stand -->
+      <div class="mt-6 pt-4 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
+        <span>Credenciales demo: <strong class="text-zinc-800">uniempresarial</strong> / <strong class="text-zinc-800">123456</strong></span>
+        <button type="button" onclick="autofillDemo()" class="text-[#C5A059] font-semibold hover:underline">
+          Autocompletar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. SELECCIÓN DE ROL ==================== -->
+  <div id="role-screen" class="hidden min-h-screen flex items-center justify-center p-4 bg-[#FAF9F6]">
+    <div class="w-full max-w-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-9 h-9" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 22H56C73.6731 22 88 36.3269 88 54V66C88 83.6731 73.6731 98 56 98H32V22Z" stroke="#18181B" stroke-width="6"/>
+            <path d="M88 26H64C48.536 26 36 38.536 36 54V66C36 81.464 48.536 94 64 94H88" stroke="#C5A059" stroke-width="6" stroke-linecap="round"/>
+            <path d="M36 60H76" stroke="#C5A059" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <span class="font-bold text-lg tracking-tight">DaEspacio</span>
+            <span class="block text-[11px] text-zinc-500">Selecciona cómo deseas explorar el sistema</span>
+          </div>
+        </div>
+        <button onclick="logoutSystem()" class="text-xs font-medium text-zinc-500 hover:text-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-200 bg-white">
+          Cerrar sesión
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rol Negocio / Admin -->
+        <div class="card-clean p-6 flex flex-col justify-between hover:border-zinc-900 transition">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-zinc-900 text-white mb-3">
+              Panel Administrador
+            </span>
+            <h2 class="text-xl font-bold text-zinc-900">Soy Negocio / Especialista</h2>
+            <p class="text-sm text-zinc-600 mt-2">
+              Abre ventanas de atención flexibles solo cuando tengas disponibilidad, registra historiales de progreso, responde mensajes y gestiona tu tienda.
+            </p>
+            <div class="mt-4">
+              <label class="block text-[11px] font-semibold uppercase text-zinc-500 mb-1">Nombre del negocio / titular</label>
+              <input id="admin-name-input" type="text" value="Carmensa Macana — Estudio"
+                class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm font-medium focus:outline-none focus:border-zinc-900" />
+            </div>
+          </div>
+          <button onclick="enterRole('admin')"
+            class="mt-6 w-full py-3 rounded-xl bg-zinc-900 text-white font-semibold text-sm hover:bg-zinc-800 transition">
+            Entrar como Administrador
+          </button>
+        </div>
+
+        <!-- Rol Cliente -->
+        <div class="card-clean p-6 flex flex-col justify-between hover:border-[#C5A059] transition">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-[#C5A059] border border-amber-200 mb-3">
+              Portal Cliente
+            </span>
+            <h2 class="text-xl font-bold text-zinc-900">Soy Cliente</h2>
+            <p class="text-sm text-zinc-600 mt-2">
+              Visualiza únicamente los horarios habilitados, reserva tu cupo, revisa tu evolución paso a paso y pide productos recomendados.
+            </p>
+            <div class="mt-4">
+              <label class="block text-[11px] font-semibold uppercase text-zinc-500 mb-1">Selecciona tu perfil</label>
+              <select id="client-select"
+                class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm font-medium bg-white focus:outline-none focus:border-zinc-900">
+                <option value="Laura Gómez">Laura Gómez</option>
+                <option value="Sofía Martínez">Sofía Martínez</option>
+                <option value="Camila Rodríguez">Camila Rodríguez</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="enterRole('client')"
+            class="mt-6 w-full py-3 rounded-xl bg-[#C5A059] text-white font-semibold text-sm hover:opacity-95 transition">
+            Entrar como Cliente
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. APLICACIÓN PRINCIPAL ==================== -->
+  <div id="app-shell" class="hidden flex-1 flex flex-col pb-20 md:pb-6">
+    <!-- Header Superior -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-zinc-200">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 22H56C73.6731 22 88 36.3269 88 54V66C88 83.6731 73.6731 98 56 98H32V22Z" stroke="#18181B" stroke-width="6"/>
+            <path d="M88 26H64C48.536 26 36 38.536 36 54V66C36 81.464 48.536 94 64 94H88" stroke="#C5A059" stroke-width="6" stroke-linecap="round"/>
+            <path d="M36 60H76" stroke="#C5A059" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-base tracking-tight">DaEspacio</span>
+              <span id="role-badge" class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-zinc-900 text-white">Admin</span>
+            </div>
+            <p id="active-user-label" class="text-xs text-zinc-500 truncate max-w-[180px] sm:max-w-xs">Carmensa Macana</p>
+          </div>
+        </div>
+
+        <!-- Navegación Desktop -->
+        <nav id="desktop-nav" class="hidden md:flex items-center gap-1"></nav>
+
+        <div class="flex items-center gap-2">
+          <button onclick="backToRoles()" class="text-xs font-semibold px-3 py-2 rounded-xl border border-zinc-200 hover:bg-zinc-100 transition">
+            Cambiar Rol
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Dinámico -->
+    <main id="main-content" class="max-w-6xl w-full mx-auto px-4 pt-5 flex-1"></main>
+
+    <!-- Barra Inferior Móvil (<768px) -->
+    <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-zinc-200 flex justify-around items-center h-16 px-1"></nav>
+  </div>
+
+  <script>
+    // ==================== ESTADO INICIAL Y PERSISTENCIA ====================
+    const STORAGE_KEY = 'daespacio_stand_v1';
+
+    const defaultData = {
+      businessName: 'Carmensa Macana — Estudio',
+      windows: [
+        {
+          id: 'w1',
+          date: new Date().toISOString().split('T')[0],
+          start: '14:00',
+          end: '17:00',
+          duration: 60,
+          note: 'Jornada especial tarde — Atención personalizada',
+          slots: [
+            { time: '14:00', status: 'booked', client: 'Laura Gómez', service: 'Sesión de Seguimiento' },
+            { time: '15:00', status: 'free', client: null, service: null },
+            { time: '16:00', status: 'free', client: null, service: null }
+          ]
+        }
+      ],
+      records: [
+        {
+          id: 'r1',
+          client: 'Laura Gómez',
+          date: '2026-12-01',
+          title: 'Diagnóstico Inicial y Plan de Cuidado',
+          formula: 'Protocolo hidratación profunda + mantenimiento en casa cada 72h',
+          notes: 'Sin alergias reportadas. Buena respuesta en primera sesión.',
+          progress: 40
+        },
+        {
+          id: 'r2',
+          client: 'Laura Gómez',
+          date: '2026-12-08',
+          title: 'Control de Evolución #2',
+          formula: 'Refuerzo nutritivo + sellado suave',
+          notes: 'Mejora visible del 75% en textura y resistencia.',
+          progress: 75
+        },
+        {
+          id: 'r3',
+          client: 'Sofía Martínez',
+          date: '2026-12-05',
+          title: 'Primera Valoración',
+          formula: 'Esquema personalizado fase 1',
+          notes: 'Inicio de proceso.',
+          progress: 30
+        }
+      ],
+      messages: [
+        { id: 'm1', client: 'Laura Gómez', sender: 'client', text: 'Hola, ¿tienes espacio disponible esta tarde?', time: '10:15 AM' },
+        { id: 'm2', client: 'Laura Gómez', sender: 'admin', text: '¡Hola Laura! Sí, acabo de habilitar cupos de 2:00 pm a 5:00 pm. Ya puedes agendar en la app.', time: '10:18 AM' }
+      ],
+      products: [
+        { id: 'p1', name: 'Shampoo Reparador Botánico 400ml', category: 'Cuidado Diario', price: 48000, stock: 8 },
+        { id: 'p2', name: 'Crema Nutritiva Selladora 250ml', category: 'Tratamiento', price: 54000, stock: 5 },
+        { id: 'p3', name: 'Sérum Revitalizante Intensivo 60ml', category: 'Especializado', price: 62000, stock: 3 }
+      ],
+      orders: []
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+    let currentRole = null; // 'admin' | 'client'
+    let currentClient = 'Laura Gómez';
+    let currentTab = 'home';
+    let selectedChatClient = 'Laura Gómez';
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatCOP(val) {
+      return '$' + Number(val).toLocaleString('es-CO');
+    }
+
+    // ==================== LOGIN Y NAVEGACIÓN DE ROLES ====================
+    function autofillDemo() {
+      document.getElementById('login-user').value = 'uniempresarial';
+      document.getElementById('login-pass').value = '123456';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim();
+      const p = document.getElementById('login-pass').value.trim();
+      const err = document.getElementById('login-error');
+
+      if (u === 'uniempresarial' && p === '123456') {
+        err.classList.add('hidden');
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('role-screen').classList.remove('hidden');
+      } else {
+        err.classList.remove('hidden');
+      }
+    });
+
+    function logoutSystem() {
+      currentRole = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('role-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function backToRoles() {
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('role-screen').classList.remove('hidden');
+    }
+
+    function enterRole(role) {
+      currentRole = role;
+      currentTab = 'home';
+      if (role === 'admin') {
+        const customName = document.getElementById('admin-name-input').value.trim();
+        if (customName) {
+          state.businessName = customName;
+          saveState();
+        }
+        document.getElementById('role-badge').textContent = 'Negocio';
+        document.getElementById('role-badge').className = 'text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-zinc-900 text-white';
+        document.getElementById('active-user-label').textContent = state.businessName;
+      } else {
+        currentClient = document.getElementById('client-select').value;
+        document.getElementById('role-badge').textContent = 'Cliente';
+        document.getElementById('role-badge').className = 'text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-[#C5A059] text-white';
+        document.getElementById('active-user-label').textContent = currentClient;
+      }
+
+      document.getElementById('role-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      renderNav();
+      renderView();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      renderNav();
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNav() {
+      const tabs = currentRole === 'admin'
+        ? [
+            { id: 'home', label: 'Inicio' },
+            { id: 'windows', label: 'Ventanas' },
+            { id: 'records', label: 'Expedientes' },
+            { id: 'chat', label: 'Mensajes' },
+            { id: 'store', label: 'Tienda' }
+          ]
+        : [
+            { id: 'home', label: 'Inicio' },
+            { id: 'windows', label: 'Agendar' },
+            { id: 'records', label: 'Mi Progreso' },
+            { id: 'chat', label: 'Mensajes' },
+            { id: 'store', label: 'Tienda' }
+          ];
+
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      desktopNav.innerHTML = tabs.map(t => `
+        <button onclick="switchTab('${t.id}')"
+          class="px-3.5 py-2 rounded-xl text-sm font-medium transition ${currentTab === t.id ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:bg-zinc-100'}">
+          ${t.label}
+        </button>
+      `).join('');
+
+      mobileNav.innerHTML = tabs.map(t => `
+        <button onclick="switchTab('${t.id}')"
+          class="flex-1 py-2 flex flex-col items-center justify-center text-[11px] font-semibold transition ${currentTab === t.id ? 'text-zinc-900' : 'text-zinc-400'}">
+          <span class="w-1.5 h-1.5 rounded-full mb-1 ${currentTab === t.id ? 'bg-[#C5A059]' : 'bg-transparent'}"></span>
+          ${t.label}
+        </button>
+      `).join('');
+    }
+
+    // ==================== RENDERIZADO DE VISTAS ====================
+    function renderView() {
+      const main = document.getElementById('main-content');
+      if (currentRole === 'admin') {
+        if (currentTab === 'home') main.innerHTML = renderAdminHome();
+        if (currentTab === 'windows') main.innerHTML = renderAdminWindows();
+        if (currentTab === 'records') main.innerHTML = renderAdminRecords();
+        if (currentTab === 'chat') main.innerHTML = renderChat(true);
+        if (currentTab === 'store') main.innerHTML = renderAdminStore();
+      } else {
+        if (currentTab === 'home') main.innerHTML = renderClientHome();
+        if (currentTab === 'windows') main.innerHTML = renderClientWindows();
+        if (currentTab === 'records') main.innerHTML = renderClientRecords();
+        if (currentTab === 'chat') main.innerHTML = renderChat(false);
+        if (currentTab === 'store') main.innerHTML = renderClientStore();
+      }
+    }
+
+    // ---------- 1. INICIO ADMIN ----------
+    function renderAdminHome() {
+      const allSlots = state.windows.flatMap(w => w.slots.map(s => ({ ...s, date: w.date })));
+      const freeCount = allSlots.filter(s => s.status === 'free').length;
+      const bookedSlots = allSlots.filter(s => s.status === 'booked');
+      const lowStock = state.products.filter(p => p.stock <= 3).length;
+
+      return `
+        <div class="space-y-5">
+          <div class="card-clean p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#C5A059]">Panel de Control</span>
+              <h1 class="text-xl sm:text-2xl font-bold text-zinc-900 mt-0.5">Hola, ${state.businessName}</h1>
+              <p class="text-sm text-zinc-500 mt-1">Gestiona tus bloques disponibles hoy sin atarte a horarios fijos.</p>
+            </div>
+            <button onclick="switchTab('windows')" class="px-5 py-3 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-800 transition shrink-0">
+              + Abrir Ventana de Atención
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="card-clean p-4">
+              <p class="text-xs text-zinc-500">Cupos Libres</p>
+              <p class="text-2xl font-bold text-zinc-900 mt-1">${freeCount}</p>
+            </div>
+            <div class="card-clean p-4">
+              <p class="text-xs text-zinc-500">Citas Confirmadas</p>
+              <p class="text-2xl font-bold text-[#C5A059] mt-1">${bookedSlots.length}</p>
+            </div>
+            <div class="card-clean p-4">
+              <p class="text-xs text-zinc-500">Expedientes Activos</p>
+              <p class="text-2xl font-bold text-zinc-900 mt-1">${state.records.length}</p>
+            </div>
+            <div class="card-clean p-4">
+              <p class="text-xs text-zinc-500">Stock Bajo</p>
+              <p class="text-2xl font-bold ${lowStock > 0 ? 'text-amber-600' : 'text-zinc-900'} mt-1">${lowStock}</p>
+            </div>
+          </div>
+
+          <div class="card-clean p-5">
+            <h2 class="text-base font-bold text-zinc-900 mb-3">Próximas Citas Reservadas</h2>
+            ${bookedSlots.length === 0
+              ? '<p class="text-sm text-zinc-500">Aún no hay citas reservadas en las ventanas abiertas.</p>'
+              : `<div class="space-y-2.5">
+                  ${bookedSlots.map(s => `
+                    <div class="p-3.5 rounded-xl border border-zinc-200 flex items-center justify-between">
+                      <div>
+                        <p class="font-semibold text-sm text-zinc-900">${s.client}</p>
+                        <p class="text-xs text-zinc-500">${s.date} · ${s.time} — ${s.service || 'Atención programada'}</p>
+                      </div>
+                      <button onclick="switchTab('records')" class="text-xs font-semibold text-[#C5A059] hover:underline">Ver Ficha</button>
+                    </div>
+                  `).join('')}
+                </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- 2. VENTANAS DE ATENCIÓN (ADMIN) ----------
+    function renderAdminWindows() {
+      const today = new Date().toISOString().split('T')[0];
+      return `
+        <div class="space-y-5">
+          <div class="card-clean p-5">
+            <h2 class="text-lg font-bold text-zinc-900">Habilitar Nueva Ventana de Atención</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Define exactamente qué día y en qué rango horario atenderás.</p>
+            <form onsubmit="createWindow(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
+              <div>
+                <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Fecha</label>
+                <input id="win-date" type="date" value="${today}" required class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Hora Inicio</label>
+                <input id="win-start" type="time" value="09:00" required class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Hora Fin</label>
+                <input id="win-end" type="time" value="12:00" required class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Duración Cupo</label>
+                <select id="win-dur" class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white">
+                  <option value="30">30 minutos</option>
+                  <option value="60" selected>60 minutos</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-800">
+                  Publicar Cupos
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-zinc-500">Ventanas Publicadas</h3>
+            ${state.windows.map(w => `
+              <div class="card-clean p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <p class="font-bold text-zinc-900">${w.date} · ${w.start} a ${w.end}</p>
+                    <p class="text-xs text-zinc-500">${w.note || 'Bloque habilitado'}</p>
+                  </div>
+                  <button onclick="deleteWindow('${w.id}')" class="text-xs text-red-500 hover:underline">Cerrar bloque</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  ${w.slots.map(s => `
+                    <div class="p-3 rounded-xl border ${s.status === 'booked' ? 'bg-amber-50 border-amber-300' : 'bg-zinc-50 border-zinc-200'}">
+                      <p class="font-bold text-sm text-zinc-900">${s.time}</p>
+                      <p class="text-xs mt-0.5 ${s.status === 'booked' ? 'text-amber-800 font-semibold' : 'text-emerald-700'}">
+                        ${s.status === 'booked' ? s.client : 'Disponible'}
+                      </p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function createWindow(e) {
+      e.preventDefault();
+      const date = document.getElementById('win-date').value;
+      const start = document.getElementById('win-start').value;
+      const end = document.getElementById('win-end').value;
+      const duration = parseInt(document.getElementById('win-dur').value, 10);
+
+      const [sh, sm] = start.split(':').map(Number);
+      const [eh, em] = end.split(':').map(Number);
+      let curr = sh * 60 + sm;
+      const limit = eh * 60 + em;
+
+      const slots = [];
+      while (curr + duration <= limit) {
+        const hh = String(Math.floor(curr / 60)).padStart(2, '0');
+        const mm = String(curr % 60).padStart(2, '0');
+        slots.push({ time: `${hh}:${mm}`, status: 'free', client: null, service: null });
+        curr += duration;
+      }
+
+      if (slots.length === 0) {
+        alert('El rango horario debe permitir al menos un cupo.');
+        return;
+      }
+
+      state.windows.unshift({
+        id: 'w' + Date.now(),
+        date,
+        start,
+        end,
+        duration,
+        note: 'Horario flexible habilitado manualmente',
+        slots
+      });
+      saveState();
+      renderView();
+    }
+
+    function deleteWindow(id) {
+      state.windows = state.windows.filter(w => w.id !== id);
+      saveState();
+      renderView();
+    }
+
+    // ---------- 3. EXPEDIENTES (ADMIN) ----------
+    function renderAdminRecords() {
+      return `
+        <div class="space-y-5">
+          <div class="card-clean p-5">
+            <h2 class="text-lg font-bold text-zinc-900">Registrar Sesión en Historial Clínico / Técnico</h2>
+            <form onsubmit="addRecord(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              <div>
+                <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Cliente</label>
+                <select id="rec-client" class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white">
+                  <option value="Laura Gómez">Laura Gómez</option>
+                  <option value="Sofía Martínez">Sofía Martínez</option>
+                  <option value="Camila Rodríguez">Camila Rodríguez</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Avance del Proceso (%)</label>
+                <input id="rec-progress" type="number" min="5" max="100" value="85" required class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Título del Procedimiento / Sesión</label>
+                <input id="rec-title" type="text" placeholder="Ej. Sesión 3 — Hidratación y control" required class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Fórmula / Protocolo Aplicado</label>
+                <input id="rec-formula" type="text" placeholder="Detalle técnico o productos aplicados" required class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Observaciones y Recomendaciones</label>
+                <textarea id="rec-notes" rows="2" placeholder="Notas visibles en el progreso del cliente" required class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm"></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-800">
+                  Guardar en Expediente
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="space-y-3">
+            ${state.records.map(r => `
+              <div class="card-clean p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-xs font-bold text-[#C5A059]">${r.client}</span>
+                    <h3 class="font-bold text-zinc-900">${r.title}</h3>
+                  </div>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800">${r.date} · Progreso ${r.progress}%</span>
+                </div>
+                <p class="text-xs font-medium text-zinc-700 mt-2"><strong>Protocolo:</strong> ${r.formula}</p>
+                <p class="text-xs text-zinc-500 mt-1">${r.notes}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addRecord(e) {
+      e.preventDefault();
+      state.records.unshift({
+        id: 'r' + Date.now(),
+        client: document.getElementById('rec-client').value,
+        date: new Date().toISOString().split('T')[0],
+        title: document.getElementById('rec-title').value,
+        formula: document.getElementById('rec-formula').value,
+        notes: document.getElementById('rec-notes').value,
+        progress: Number(document.getElementById('rec-progress').value)
+      });
+      saveState();
+      renderView();
+    }
+
+    // ---------- 4. TIENDA (ADMIN) ----------
+    function renderAdminStore() {
+      return `
+        <div class="space-y-5">
+          <div class="card-clean p-5">
+            <h2 class="text-lg font-bold text-zinc-900">Catálogo de Productos e Inventario</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Los clientes pueden solicitar estos productos directamente desde su portal.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+              ${state.products.map(p => `
+                <div class="p-4 rounded-xl border border-zinc-200 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[10px] font-semibold uppercase text-[#C5A059]">${p.category}</span>
+                    <h3 class="font-bold text-sm text-zinc-900 mt-1">${p.name}</h3>
+                    <p class="text-base font-bold text-zinc-900 mt-2">${formatCOP(p.price)}</p>
+                  </div>
+                  <div class="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs">
+                    <span class="text-zinc-500">Stock: <strong>${p.stock} uds</strong></span>
+                    <button onclick="restockProduct('${p.id}')" class="font-semibold text-zinc-900 hover:underline">+1 Stock</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card-clean p-5">
+            <h3 class="font-bold text-base text-zinc-900 mb-2">Pedidos Recibidos (${state.orders.length})</h3>
+            ${state.orders.length === 0
+              ? '<p class="text-xs text-zinc-500">No hay pedidos registrados todavía.</p>'
+              : state.orders.map(o => `
+                  <div class="p-3 rounded-xl border border-zinc-200 mb-2 flex justify-between items-center text-xs">
+                    <span><strong>${o.client}</strong> pidió <strong>${o.product}</strong></span>
+                    <span class="font-bold text-[#C5A059]">${formatCOP(o.price)}</span>
+                  </div>
+                `).join('')
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function restockProduct(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (prod) { prod.stock += 1; saveState(); renderView(); }
+    }
+
+    // ---------- 5. INICIO CLIENTE ----------
+    function renderClientHome() {
+      const myBookings = state.windows.flatMap(w =>
+        w.slots.filter(s => s.status === 'booked' && s.client === currentClient).map(s => ({ ...s, date: w.date }))
+      );
+      const myRecords = state.records.filter(r => r.client === currentClient);
+      const latestProgress = myRecords.length ? myRecords[0].progress : 0;
+
+      return `
+        <div class="space-y-5">
+          <div class="card-clean p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#C5A059]">Bienvenido a ${state.businessName}</span>
+              <h1 class="text-xl sm:text-2xl font-bold text-zinc-900 mt-0.5">Hola, ${currentClient}</h1>
+              <p class="text-sm text-zinc-500 mt-1">Consulta los cupos abiertos disponibles, revisa tu evolución y pide tus productos.</p>
+            </div>
+            <button onclick="switchTab('windows')" class="px-5 py-3 rounded-xl bg-[#C5A059] text-white text-sm font-semibold hover:opacity-95 transition shrink-0">
+              Reservar Cupo Disponible
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="card-clean p-5">
+              <p class="text-xs font-semibold uppercase text-zinc-400">Tu Próxima Cita</p>
+              ${myBookings.length > 0
+                ? `<p class="text-lg font-bold text-zinc-900 mt-2">${myBookings[0].date} · ${myBookings[0].time}</p>
+                   <p class="text-xs text-emerald-700 font-medium mt-1">Reserva confirmada</p>`
+                : `<p class="text-sm text-zinc-600 mt-2">No tienes citas programadas aún.</p>
+                   <button onclick="switchTab('windows')" class="mt-2 text-xs font-semibold text-[#C5A059] hover:underline">Ver horarios habilitados →</button>`
+              }
+            </div>
+
+            <div class="card-clean p-5">
+              <p class="text-xs font-semibold uppercase text-zinc-400">Evolución de tu Proceso</p>
+              <div class="flex items-end justify-between mt-2">
+                <p class="text-2xl font-bold text-zinc-900">${latestProgress}%</p>
+                <button onclick="switchTab('records')" class="text-xs font-semibold text-[#C5A059] hover:underline">Ver historial completo</button>
+              </div>
+              <div class="w-full h-2 bg-zinc-100 rounded-full mt-2 overflow-hidden">
+                <div class="h-full bg-[#C5A059]" style="width: ${latestProgress}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- 6. AGENDAR (CLIENTE) ----------
+    function renderClientWindows() {
+      return `
+        <div class="space-y-4">
+          <div class="card-clean p-5">
+            <h2 class="text-lg font-bold text-zinc-900">Horarios Habilitados por ${state.businessName}</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Solo se muestran los días y horas publicados oficialmente para atención.</p>
+          </div>
+
+          ${state.windows.map(w => `
+            <div class="card-clean p-5">
+              <p class="font-bold text-zinc-900">${w.date} · De ${w.start} a ${w.end}</p>
+              <p class="text-xs text-zinc-500 mb-3">${w.note || ''}</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${w.slots.map((s, idx) => {
+                  const isMine = s.status === 'booked' && s.client === currentClient;
+                  if (s.status === 'free') {
+                    return `
+                      <button onclick="bookSlot('${w.id}', ${idx})"
+                        class="p-3 rounded-xl border border-zinc-300 hover:border-zinc-900 bg-white text-left transition">
+                        <p class="font-bold text-sm text-zinc-900">${s.time}</p>
+                        <p class="text-xs text-emerald-700 font-semibold mt-0.5">Reservar ahora</p>
+                      </button>
+                    `;
+                  }
+                  return `
+                    <div class="p-3 rounded-xl border ${isMine ? 'border-[#C5A059] bg-amber-50' : 'border-zinc-200 bg-zinc-100 opacity-60'}">
+                      <p class="font-bold text-sm text-zinc-900">${s.time}</p>
+                      <p class="text-xs mt-0.5 ${isMine ? 'text-amber-800 font-semibold' : 'text-zinc-500'}">
+                        ${isMine ? 'Tu cupo confirmado' : 'Ocupado'}
+                      </p>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function bookSlot(winId, slotIdx) {
+      const win = state.windows.find(w => w.id === winId);
+      if (!win) return;
+      win.slots[slotIdx].status = 'booked';
+      win.slots[slotIdx].client = currentClient;
+      win.slots[slotIdx].service = 'Cita reservada vía App';
+      saveState();
+      renderView();
+    }
+
+    // ---------- 7. MI PROGRESO (CLIENTE) ----------
+    function renderClientRecords() {
+      const mine = state.records.filter(r => r.client === currentClient);
+      return `
+        <div class="space-y-4">
+          <div class="card-clean p-5">
+            <h2 class="text-lg font-bold text-zinc-900">Mi Historial y Evolución</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Seguimiento detallado de cada sesión y recomendaciones personalizadas.</p>
+          </div>
+          ${mine.length === 0
+            ? '<div class="card-clean p-5 text-sm text-zinc-500">Aún no tienes sesiones registradas en tu expediente.</div>'
+            : mine.map(r => `
+                <div class="card-clean p-5">
+                  <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-zinc-900">${r.title}</h3>
+                    <span class="text-xs font-bold text-[#C5A059]">${r.date} · ${r.progress}%</span>
+                  </div>
+                  <p class="text-xs text-zinc-700 mt-2"><strong>Tratamiento:</strong> ${r.formula}</p>
+                  <p class="text-xs text-zinc-500 mt-1">${r.notes}</p>
+                </div>
+              `).join('')
+          }
+        </div>
+      `;
+    }
+
+    // ---------- 8. TIENDA (CLIENTE) ----------
+    function renderClientStore() {
+      return `
+        <div class="space-y-4">
+          <div class="card-clean p-5">
+            <h2 class="text-lg font-bold text-zinc-900">Tienda de Productos Recomendados</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Solicita tus productos de cuidado y recógelos en tu próxima cita.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${state.products.map(p => `
+              <div class="card-clean p-5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-semibold uppercase text-[#C5A059]">${p.category}</span>
+                  <h3 class="font-bold text-sm text-zinc-900 mt-1">${p.name}</h3>
+                  <p class="text-lg font-bold text-zinc-900 mt-2">${formatCOP(p.price)}</p>
+                  <p class="text-xs text-zinc-500 mt-1">Disponibles: ${p.stock}</p>
+                </div>
+                <button onclick="orderProduct('${p.id}')" ${p.stock <= 0 ? 'disabled' : ''}
+                  class="mt-4 w-full py-2.5 rounded-xl text-xs font-semibold transition ${p.stock > 0 ? 'bg-zinc-900 text-white hover:bg-zinc-800' : 'bg-zinc-200 text-zinc-400 cursor-not-allowed'}">
+                  ${p.stock > 0 ? 'Solicitar Producto' : 'Agotado'}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function orderProduct(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod || prod.stock <= 0) return;
+      prod.stock -= 1;
+      state.orders.unshift({ client: currentClient, product: prod.name, price: prod.price });
+      saveState();
+      alert(`¡Pedido confirmado! Has solicitado: ${prod.name}`);
+      renderView();
+    }
+
+    // ---------- 9. MENSAJERÍA COMPARTIDA ----------
+    function renderChat(isAdmin) {
+      const activeTarget = isAdmin ? selectedChatClient : currentClient;
+      const thread = state.messages.filter(m => m.client === activeTarget);
+
+      return `
+        <div class="card-clean p-5 flex flex-col h-[70vh]">
+          <div class="flex items-center justify-between pb-3 border-b border-zinc-200">
+            <div>
+              <h2 class="font-bold text-base text-zinc-900">${isAdmin ? 'Mensajes con Clientes' : 'Chat Directo con el Estudio'}</h2>
+              <p class="text-xs text-zinc-500">Conversación activa: ${activeTarget}</p>
+            </div>
+            ${isAdmin ? `
+              <select onchange="selectedChatClient=this.value; renderView();" class="px-3 py-1.5 rounded-xl border border-zinc-300 text-xs bg-white">
+                <option value="Laura Gómez" ${selectedChatClient === 'Laura Gómez' ? 'selected' : ''}>Laura Gómez</option>
+                <option value="Sofía Martínez" ${selectedChatClient === 'Sofía Martínez' ? 'selected' : ''}>Sofía Martínez</option>
+                <option value="Camila Rodríguez" ${selectedChatClient === 'Camila Rodríguez' ? 'selected' : ''}>Camila Rodríguez</option>
+              </select>
+            ` : ''}
+          </div>
+
+          <div class="flex-1 overflow-y-auto py-4 space-y-2.5">
+            ${thread.length === 0
+              ? '<p class="text-xs text-zinc-400 text-center mt-10">Inicia la conversación enviando un mensaje.</p>'
+              : thread.map(m => {
+                  const isMine = (isAdmin && m.sender === 'admin') || (!isAdmin && m.sender === 'client');
+                  return `
+                    <div class="flex ${isMine ? 'justify-end' : 'justify-start'}">
+                      <div class="max-w-[80%] px-4 py-2.5 rounded-2xl text-xs ${isMine ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-900'}">
+                        <p>${m.text}</p>
+                        <span class="block text-[10px] opacity-60 mt-1">${m.time}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')
+            }
+          </div>
+
+          <form onsubmit="sendMsg(event)" class="pt-3 border-t border-zinc-200 flex gap-2">
+            <input id="chat-input" type="text" placeholder="Escribe un mensaje..." required
+              class="flex-1 px-4 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-zinc-900" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-semibold">Enviar</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function sendMsg(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const target = currentRole === 'admin' ? selectedChatClient : currentClient;
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      state.messages.push({
+        id: 'm' + Date.now(),
+        client: target,
+        sender: currentRole === 'admin' ? 'admin' : 'client',
+        text,
+        time: now
+      });
+      saveState();
+      renderView();
+    }
+  </script>
+</body>
+</html>
